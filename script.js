@@ -152,15 +152,14 @@ window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
-/* ── Mobile menu ── */
-function toggleMenu() {
-  document.getElementById('navLinks').classList.toggle('open');
-  document.getElementById('hamburger').classList.toggle('open');
-}
-function closeMenu() {
-  document.getElementById('navLinks').classList.remove('open');
-  document.getElementById('hamburger').classList.remove('open');
-}
+/* ── Close Bootstrap mobile nav on link click ── */
+document.querySelectorAll('#navCollapse .nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const collapseEl = document.getElementById('navCollapse');
+    const bsCollapse = bootstrap.Collapse.getInstance(collapseEl);
+    if (bsCollapse) bsCollapse.hide();
+  });
+});
 
 /* ── Scroll fade-in ── */
 const observer = new IntersectionObserver(entries => {
